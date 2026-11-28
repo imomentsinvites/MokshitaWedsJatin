@@ -1,0 +1,39 @@
+# Mokshita & Jatin — Wedding Invitation
+
+A mobile-first wedding invitation website built with React and Vite.
+
+## Events
+1. Satsang — 21 January 2027
+2. Engagement — 22 January 2027
+3. Sangeet — 23 January 2027
+4. Haldi — 24 January 2027
+5. Wedding — 24 January 2027
+
+## Updating couple assets
+Replace the following files in `public/assets` to update the invitation media without changing the React components:
+
+- `opening.mp4` — opening video
+- `opening-poster.jpg` — poster shown before the video starts
+- `events/satsang.jpg`
+- `events/engagement.jpg`
+- `events/sangeet.jpg`
+- `events/haldi.jpg`
+- `events/wedding.jpg`
+
+Keep the filenames the same, or update the corresponding `events` entries in `src/constants/weddingData.js`. Event text is embedded in the supplied images, so the site does not add event captions or overlays.
+
+## Family and RSVP details
+Parent names are maintained in `src/constants/weddingData.js`. RSVP displays Yuvraj Chhabra without a phone number or WhatsApp action.
+
+## Local development
+```bash
+npm ci
+npm run dev
+```
+
+## Production build
+```bash
+npm run build
+```
+
+GitHub Pages deployment is configured in `.github/workflows/deploy.yml`.
