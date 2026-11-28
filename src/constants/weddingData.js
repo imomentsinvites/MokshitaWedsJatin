@@ -1,8 +1,8 @@
 export const WEDDING_DATA = {
-  groom: "Jatin Kapoor",
-  bride: "Mokshita Chhabra",
-  groomParents: "Mahinder Kapoor & Suman Kapoor",
-  brideParents: "Nishan Chhabra & Reema Chhabra",
+  groom: "Jatin",
+  bride: "Mokshita",
+  groomParents: "Mr. Mahinder Kapoor & Mrs. Suman Kapoor",
+  brideParents: "Mr. Nishan Chhabra & Mrs. Reema Chhabra",
   introMessage: "Together with our families",
   withText: "&",
   togetherText: "",
@@ -15,16 +15,22 @@ export const WEDDING_DATA = {
   venueName: "",
   venueAddress: "",
   googleMapsUrl: "",
-  venues: [],
-  welcomeMessage: "Together with their families, Mokshita Chhabra and Jatin Kapoor invite you to celebrate their wedding festivities.",
+  venues: [
+    { date: "21 January 2027", event: "Satsang", name: "Chhabra Residence", address: "782, Chhabra’s Residence, Sector 4, Gurgaon", maps: "https://www.google.com/maps/search/?api=1&query=782%2C%20Chhabra%27s%20Residence%2C%20Sector%204%2C%20Gurgaon" },
+    { date: "22 January 2027", event: "Engagement", name: "S.Courtyard", address: "Near Hanuman Murti, Faridabad", maps: "https://www.google.com/maps/search/?api=1&query=S.Courtyard%2C%20Near%20Hanuman%20Murti%2C%20Faridabad" },
+    { date: "23 January 2027", event: "Sangeet", name: "Chhabra Residence", address: "782, Chhabra’s Residence, Sector 4, Gurgaon", maps: "https://www.google.com/maps/search/?api=1&query=782%2C%20Chhabra%27s%20Residence%2C%20Sector%204%2C%20Gurgaon" },
+    { date: "24 January 2027", event: "Haldi", name: "Chhabra Residence", address: "782, Chhabra’s Residence, Sector 4, Gurgaon", maps: "https://www.google.com/maps/search/?api=1&query=782%2C%20Chhabra%27s%20Residence%2C%20Sector%204%2C%20Gurgaon" },
+    { date: "24 January 2027", event: "Wedding", name: "Venue to be announced", address: "The wedding venue will be shared soon.", maps: "" }
+  ],
+  welcomeMessage: "Together with their families, Mokshita and Jatin invite you to celebrate their wedding festivities.",
   rsvpName: "Yuvraj Chhabra",
   brideFamily: [
-    { relation: "Father", name: "Nishan Chhabra" },
-    { relation: "Mother", name: "Reema Chhabra" },
+    { relation: "Father", name: "Mr. Nishan Chhabra" },
+    { relation: "Mother", name: "Mrs. Reema Chhabra" },
   ],
   groomFamily: [
-    { relation: "Father", name: "Mahinder Kapoor" },
-    { relation: "Mother", name: "Suman Kapoor" },
+    { relation: "Father", name: "Mr. Mahinder Kapoor" },
+    { relation: "Mother", name: "Mrs. Suman Kapoor" },
   ],
   events: [
     { id: "satsang", image: "satsang.jpg", label: "Satsang" },

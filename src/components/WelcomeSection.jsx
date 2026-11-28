@@ -1,24 +1,36 @@
 import React from "react";
 import { HeartIcon } from "./common/Icons";
-import { WEDDING_DATA } from "../constants/weddingData";
 
 export function WelcomeSection() {
   return (
-    <section className="welcome-luxe-section relative px-6 py-20 md:py-24 overflow-hidden text-center">
-      <div className="welcome-glow welcome-glow-one" aria-hidden="true" />
-      <div className="welcome-glow welcome-glow-two" aria-hidden="true" />
-      <div className="welcome-frame max-w-2xl mx-auto relative z-10 welcome-entered">
-        <div className="welcome-topline">A celebration of love · January 2027</div>
-        <div className="luxe-ornament"><span /> <HeartIcon size={17} /> <span /></div>
-        <p className="welcome-blessing">Together with their families</p>
-        <p className="welcome-invite">joyfully invite you to celebrate the wedding festivities of</p>
-        <h2 className="welcome-couple">Mokshita Chhabra</h2>
-        <p className="welcome-parent-line">D/o Nishan Chhabra &amp; Reema Chhabra</p>
-        <div className="welcome-with"><span /> with <span /></div>
-        <h2 className="welcome-couple">Jatin Kapoor</h2>
-        <p className="welcome-parent-line">S/o Mahinder Kapoor &amp; Suman Kapoor</p>
-        <div className="luxe-ornament welcome-bottom-ornament"><span /> <HeartIcon size={14} /> <span /></div>
-        <p className="welcome-closing">Your presence will make our celebrations even more special</p>
+    <section className="welcome-luxe-section family-story-section relative px-5 py-16 md:py-24 overflow-hidden text-center">
+      <div className="family-story-glow family-story-glow-left" aria-hidden="true" />
+      <div className="family-story-glow family-story-glow-right" aria-hidden="true" />
+      <div className="family-story-card max-w-2xl mx-auto relative z-10">
+        <p className="family-story-kicker">Two families · One beautiful beginning</p>
+        <div className="family-story-flourish"><span /> <HeartIcon size={18} /> <span /></div>
+        <p className="family-story-intro">With the love and blessings of our families</p>
+        <div className="family-story-couple">
+          <h2>Mokshita</h2>
+          <span>&amp;</span>
+          <h2>Jatin</h2>
+        </div>
+        <div className="family-story-rule"><span>THE FAMILIES</span></div>
+        <div className="family-story-columns">
+          <div className="family-story-side">
+            <p className="family-story-role">The Bride</p>
+            <p className="family-story-parent">Mr. Nishan Chhabra</p>
+            <p className="family-story-parent">Mrs. Reema Chhabra</p>
+          </div>
+          <div className="family-story-divider" aria-hidden="true"><span>✦</span></div>
+          <div className="family-story-side">
+            <p className="family-story-role">The Groom</p>
+            <p className="family-story-parent">Mr. Mahinder Kapoor</p>
+            <p className="family-story-parent">Mrs. Suman Kapoor</p>
+          </div>
+        </div>
+        <div className="family-story-bottom"><span /> <HeartIcon size={14} /> <span /></div>
+        <p className="family-story-closing">Request the pleasure of your company<br />as we celebrate their new journey together</p>
       </div>
     </section>
   );

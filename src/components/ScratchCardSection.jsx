@@ -1,6 +1,6 @@
 import React, { useRef, useState, useEffect } from "react";
-import { OrnateDivider, CalendarIcon, ChevronDownIcon } from "./common/Icons";
-import { WEDDING_DATA, SCRATCH_PALETTE } from "../constants/weddingData";
+import { CalendarIcon, ChevronDownIcon } from "./common/Icons";
+import { WEDDING_DATA } from "../constants/weddingData";
 import { triggerConfetti } from "../utils/confetti";
 import { openGoogleCalendar, downloadIcsFile } from "../utils/calendar";
 
@@ -10,319 +10,128 @@ export function ScratchCardSection() {
   const canvasRef = useRef(null);
   const drawingRef = useRef(false);
   const lastPointRef = useRef(null);
+  const scratchedRef = useRef(false);
 
-  // Initialize Canvas with radial metallic rose-gold gradient & specks
   useEffect(() => {
     if (scratched) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
     if (!ctx) return;
-
-    const width = canvas.offsetWidth;
-    const height = canvas.offsetHeight;
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
     ctx.scale(dpr, dpr);
 
-    // Radial rose-gold metallic gradient
-    const grad = ctx.createRadialGradient(
-      width * 0.45,
-      height * 0.35,
-      10,
-      width * 0.5,
-      height * 0.5,
-      Math.max(width, height) * 0.75
-    );
-    grad.addColorStop(0, SCRATCH_PALETTE.gradStart);
-    grad.addColorStop(0.45, SCRATCH_PALETTE.gradMid);
-    grad.addColorStop(1, SCRATCH_PALETTE.gradEnd);
+    // Soft dusty-rose ground, close to the reference recording.
+    const grad = ctx.createLinearGradient(0, 0, width, height);
+    grad.addColorStop(0, "#b76f88");
+    grad.addColorStop(.5, "#c78398");
+    grad.addColorStop(1, "#a95f7b");
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, width, height);
 
-    // Glitter specks
-    const speckCount = Math.floor(width * height * 0.22);
-    for (let i = 0; i < speckCount; i++) {
-      const rx = Math.random() * width;
-      const ry = Math.random() * height;
-      const q = Math.random();
-      let color;
-      if (q < 0.55) color = `rgba(${SCRATCH_PALETTE.speckLightRgb}, ${0.35 + Math.random() * 0.55})`;
-      else if (q < 0.85) color = `rgba(${SCRATCH_PALETTE.speckMidRgb}, ${0.4 + Math.random() * 0.5})`;
-      else color = `rgba(255, 255, 255, ${0.55 + Math.random() * 0.4})`;
-      ctx.fillStyle = color;
-      const size = Math.random() < 0.92 ? 1 : 1.5;
-      ctx.fillRect(rx, ry, size, size);
-    }
-
-    // Sparkle stars
-    for (let i = 0; i < 70; i++) {
-      const sx = Math.random() * width;
-      const sy = Math.random() * height;
-      ctx.fillStyle = `rgba(${SCRATCH_PALETTE.sparkleRgb}, ${0.7 + Math.random() * 0.3})`;
-      ctx.beginPath();
-      ctx.arc(sx, sy, 1 + Math.random() * 1.2, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // Elegant floral motifs and scratch instruction, matching the supplied mauve card reference.
-    ctx.strokeStyle = "rgba(255, 232, 238, 0.48)";
-    ctx.lineWidth = 1;
+    // Repeated pale floral motif: five rounded petals and a tiny centre.
     const flower = (x, y, r) => {
-      for (let a = 0; a < Math.PI * 2; a += Math.PI / 3) {
-        ctx.beginPath(); ctx.arc(x + Math.cos(a) * r * 0.55, y + Math.sin(a) * r * 0.55, r * 0.38, 0, Math.PI * 2); ctx.stroke();
+      ctx.save();
+      ctx.fillStyle = "rgba(255, 226, 232, .24)";
+      for (let i = 0; i < 5; i++) {
+        const a = (Math.PI * 2 * i) / 5 - Math.PI / 2;
+        ctx.beginPath();
+        ctx.ellipse(x + Math.cos(a) * r * .62, y + Math.sin(a) * r * .62, r * .34, r * .48, a, 0, Math.PI * 2);
+        ctx.fill();
       }
-      ctx.beginPath(); ctx.arc(x, y, r * 0.18, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(x, y, r * .2, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(255, 241, 241, .34)"; ctx.fill();
+      ctx.restore();
     };
-    for (let x = 24; x < width; x += 42) { flower(x, 24, 7); flower(x, height - 24, 7); }
-    for (let y = 48; y < height - 30; y += 42) { flower(22, y, 7); flower(width - 22, y, 7); }
-    ctx.strokeStyle = "rgba(255, 237, 225, 0.9)";
-    ctx.lineWidth = 1.3;
+    const stepX = 46, stepY = 43;
+    for (let row = 0, y = 25; y < height - 10; row++, y += stepY) {
+      for (let x = row % 2 ? 20 : 42; x < width - 10; x += stepX) flower(x, y, 7.5);
+    }
+
+    // Fine double frame, with generous inset like the reference.
+    ctx.strokeStyle = "rgba(255, 239, 224, .94)";
+    ctx.lineWidth = 1.2;
     ctx.strokeRect(11, 11, width - 22, height - 22);
-    ctx.strokeStyle = "rgba(255, 237, 225, 0.55)";
-    ctx.strokeRect(16, 16, width - 32, height - 32);
-    ctx.fillStyle = "rgba(255, 246, 239, 0.96)";
-    ctx.font = "italic 22px 'Great Vibes', cursive";
+    ctx.strokeStyle = "rgba(255, 239, 224, .68)";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(17, 17, width - 34, height - 34);
+
+    // Text printed on the scratch foil itself.
     ctx.textAlign = "center";
-    ctx.fillText("Scratch to reveal", width / 2, height / 2 + 4);
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "rgba(255, 248, 245, .98)";
+    ctx.font = `italic ${Math.min(36, width * .075)}px 'Great Vibes', cursive`;
+    ctx.fillText("Scratch to reveal", width / 2, height * .44);
+    ctx.fillStyle = "rgba(255, 248, 245, .92)";
+    ctx.font = `500 ${Math.max(10, width * .027)}px 'Lora', serif`;
+    ctx.letterSpacing = "1.4px";
+    ctx.fillText("OUR BIG DAY & THE COUNTDOWN", width / 2, height * .62);
   }, [scratched]);
 
-  const getPoint = (e) => {
-    const canvas = canvasRef.current;
-    if (!canvas) return null;
-    const rect = canvas.getBoundingClientRect();
-    const touch = e.touches ? e.touches[0] : e;
-    return {
-      x: touch.clientX - rect.left,
-      y: touch.clientY - rect.top,
-    };
+  const pointFrom = (event) => {
+    const rect = canvasRef.current.getBoundingClientRect();
+    return { x: event.clientX - rect.left, y: event.clientY - rect.top };
   };
-
-  const handlePointerDown = (e) => {
-    if (scratched) return;
-    e.preventDefault();
+  const handlePointerDown = (event) => {
+    if (scratchedRef.current) return;
+    event.preventDefault();
     drawingRef.current = true;
-    lastPointRef.current = getPoint(e);
-    if (e.currentTarget.setPointerCapture) e.currentTarget.setPointerCapture(e.pointerId);
+    lastPointRef.current = pointFrom(event);
+    event.currentTarget.setPointerCapture?.(event.pointerId);
   };
-
-  const handlePointerMove = (e) => {
-    if (!drawingRef.current || scratched) return;
-    e.preventDefault();
+  const handlePointerMove = (event) => {
+    if (!drawingRef.current || scratchedRef.current) return;
+    event.preventDefault();
     const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas?.getContext("2d", { willReadFrequently: true });
     if (!ctx) return;
-    const currentPoint = getPoint(e);
-    if (!currentPoint) return;
-
+    const point = pointFrom(event);
+    const previous = lastPointRef.current || point;
     ctx.globalCompositeOperation = "destination-out";
-    ctx.lineWidth = Math.max(54, canvas.offsetWidth * 0.16);
+    ctx.lineWidth = Math.max(34, canvas.clientWidth * .105);
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
+    ctx.beginPath(); ctx.moveTo(previous.x, previous.y); ctx.lineTo(point.x, point.y); ctx.stroke();
+    lastPointRef.current = point;
 
-    if (lastPointRef.current) {
-      ctx.beginPath();
-      ctx.moveTo(lastPointRef.current.x, lastPointRef.current.y);
-      ctx.lineTo(currentPoint.x, currentPoint.y);
-      ctx.stroke();
-    } else {
-      ctx.beginPath();
-      ctx.arc(currentPoint.x, currentPoint.y, Math.max(27, canvas.offsetWidth * 0.08), 0, Math.PI * 2);
-      ctx.fill();
-    }
-    lastPointRef.current = currentPoint;
-
-    // Check transparency ratio
-    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-    let cleared = 0;
-    const totalSampled = imgData.data.length / 16;
-    for (let i = 3; i < imgData.data.length; i += 16) {
-      if (imgData.data[i] < 180) cleared++;
-    }
-
-    if (cleared / totalSampled >= 0.36) {
+    // Sample a reduced grid; reveal after roughly 60% of the foil has been scratched.
+    const sample = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    const stride = 4 * 18;
+    let clear = 0, total = 0;
+    for (let i = 3; i < sample.length; i += stride) { total++; if (sample[i] < 80) clear++; }
+    if (total && clear / total >= .60) {
+      scratchedRef.current = true;
       setScratched(true);
       triggerConfetti();
     }
   };
-
-  const handlePointerUp = () => {
-    drawingRef.current = false;
-    lastPointRef.current = null;
-  };
+  const stopDrawing = () => { drawingRef.current = false; lastPointRef.current = null; };
 
   return (
-    <section className="scratch-section py-16 md:py-24 px-3 cream-bg relative text-center">
-      <div className="max-w-lg mx-auto">
-        <h2 className="font-calligraphy text-4xl md:text-5xl text-primary mb-2">
-          {scratched ? "Our Forever Begins" : "Scratch to Reveal"}
-        </h2>
-        <OrnateDivider />
-
-        {/* Heart Scratch Container with Prominent Silhouette, Drop Shadow & Golden Border */}
-        <div
-          className="relative mx-auto w-full max-w-[390px] my-7"
-          style={{
-            aspectRatio: "1.58 / 1",
-            minHeight: "205px",
-            maxHeight: "250px",
-            filter: "drop-shadow(0 14px 28px rgba(90, 20, 38, 0.28))",
-          }}
-        >
-          {/* Rounded rectangular scratch card */}
-          <div className="scratch-card-rectangle absolute inset-0 overflow-hidden">
-            {/* Scratched Heart Backdrop with 6837.jpg Watercolor Texture */}
-            <div
-              className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center select-none bg-cover bg-center"
-              style={{
-                background: "linear-gradient(135deg, #fffaf2 0%, #f8eee7 52%, #f2e3dc 100%)",
-                border: "1px solid rgba(174, 125, 137, .35)",
-              }}
-            >
-              {/* Soft subtle radial lightness veil so the pink watercolor is vibrant yet typography is ultra clear */}
-              <div
-                className="absolute inset-0 pointer-events-none"
-                style={{
-                  background:
-                    "radial-gradient(ellipse at center, rgba(255,255,255,0.52) 0%, rgba(255,255,255,0.15) 75%, transparent 100%)",
-                }}
-              />
-
-              <div className="relative z-10 flex flex-col items-center justify-center">
-                <p
-                  className="font-calligraphic text-xl md:text-2xl mb-1 italic font-bold tracking-wide"
-                  style={{ color: SCRATCH_PALETTE.titleColor }}
-                >
-                  Save the Date
-                </p>
-                {(() => {
-                  const dateMatch = WEDDING_DATA.weddingDateFormatted.match(/^(\d+)(ST|ND|RD|TH)?\s+(.+)$/i);
-                  const dayNum = dateMatch ? dateMatch[1] : "";
-                  const daySuffix = dateMatch ? dateMatch[2] : "";
-                  const restOfDate = dateMatch ? dateMatch[3] : WEDDING_DATA.weddingDateFormatted;
-
-                  return dayNum ? (
-                    <div
-                      className="font-display font-bold mt-0.5 mb-1 flex items-baseline justify-center gap-1.5"
-                      style={{ color: SCRATCH_PALETTE.dateColor }}
-                    >
-                      <span
-                        className="font-extrabold"
-                        style={{
-                          fontSize: "clamp(2.1rem, 8.5vw, 2.65rem)",
-                          lineHeight: 1,
-                          color: SCRATCH_PALETTE.dateColor,
-                          textShadow: "0 1px 3px rgba(74, 21, 37, 0.2)",
-                        }}
-                      >
-                        {dayNum}
-                        {daySuffix && (
-                          <span
-                            style={{
-                              fontSize: "0.48em",
-                              verticalAlign: "super",
-                              marginLeft: "1px",
-                              fontWeight: 700,
-                            }}
-                          >
-                            {daySuffix}
-                          </span>
-                        )}
-                      </span>
-                      <span
-                        className="font-bold tracking-wider uppercase"
-                        style={{
-                          fontSize: "clamp(1.02rem, 3.8vw, 1.25rem)",
-                          letterSpacing: "0.06em",
-                          lineHeight: 1,
-                        }}
-                      >
-                        {restOfDate}
-                      </span>
-                    </div>
-                  ) : (
-                    <p
-                      className="font-display text-lg sm:text-xl font-bold tracking-wider mt-1"
-                      style={{ color: SCRATCH_PALETTE.dateColor }}
-                    >
-                      {WEDDING_DATA.weddingDateFormatted}
-                    </p>
-                  );
-                })()}
-                <p
-                  className="font-calligraphic text-base sm:text-lg font-bold tracking-widest"
-                  style={{ color: SCRATCH_PALETTE.dayColor }}
-                >
-                  {WEDDING_DATA.weddingDayOfWeek}
-                </p>
-                <p
-                  className="text-xs uppercase tracking-widest mt-1 font-display font-semibold"
-                  style={{ color: SCRATCH_PALETTE.timeColor }}
-                >
-                  {WEDDING_DATA.weddingTimeFormatted}
-                </p>
-              </div>
-            </div>
-
-            {/* Canvas Scratch Overlay */}
-            {!scratched && (
-              <canvas
-                ref={canvasRef}
-                className="absolute inset-0 w-full h-full cursor-pointer touch-none z-10"
-                onPointerDown={handlePointerDown}
-                onPointerMove={handlePointerMove}
-                onPointerUp={handlePointerUp}
-                onPointerCancel={handlePointerUp}
-                onLostPointerCapture={handlePointerUp}
-              />
-            )}
+    <section className="scratch-section scratch-reference-section py-16 md:py-20 px-4 relative text-center">
+      <div className="scratch-reference-wrap mx-auto">
+        <div className="scratch-card-stage">
+          <div className="scratch-reveal-content">
+            <p className="scratch-reveal-kicker">SAVE THE DATE</p>
+            <p className="scratch-reveal-date">{WEDDING_DATA.weddingDateFormatted}</p>
+            <p className="scratch-reveal-day">{WEDDING_DATA.weddingDayOfWeek}</p>
+            <p className="scratch-reveal-caption">A beautiful beginning awaits</p>
           </div>
-
-
+          {!scratched && <canvas ref={canvasRef} className="scratch-reference-canvas" onPointerDown={handlePointerDown} onPointerMove={handlePointerMove} onPointerUp={stopDrawing} onPointerCancel={stopDrawing} onLostPointerCapture={stopDrawing} />}
         </div>
-
-        {/* Save The Date Button & Side-by-Side Calendar Options */}
-        <div className="relative mt-4 flex flex-col items-center justify-center text-center w-full">
-          <button
-            onClick={() => setCalendarOpen(!calendarOpen)}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-primary-foreground font-display text-sm tracking-wider uppercase font-semibold shadow-gold hover:opacity-95 transition-all transform active:scale-95 cursor-pointer"
-          >
-            <CalendarIcon className="w-4 h-4" />
-            <span>Save The Date</span>
-            <ChevronDownIcon
-              className={`w-3.5 h-3.5 transition-transform duration-300 ${calendarOpen ? "rotate-180" : ""}`}
-            />
+        <div className="scratch-calendar-actions">
+          <button onClick={() => setCalendarOpen(!calendarOpen)} className="save-date-button">
+            <CalendarIcon className="w-4 h-4" /> <span>Save the date</span>
+            <ChevronDownIcon className={`w-3.5 h-3.5 transition-transform ${calendarOpen ? "rotate-180" : ""}`} />
           </button>
-
-          {calendarOpen && (
-            <div className="mt-3.5 w-full max-w-sm grid grid-cols-2 gap-2.5 px-2 py-2">
-              <button
-                type="button"
-                onClick={() => {
-                  openGoogleCalendar();
-                  setCalendarOpen(false);
-                }}
-                className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-card border border-primary/30 shadow-elegant hover:bg-primary/10 transition-all text-xs font-display font-medium text-foreground cursor-pointer active:scale-95"
-              >
-                <span className="w-2 h-2 rounded-full bg-primary shrink-0" />
-                <span className="whitespace-nowrap">Google Calendar</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  downloadIcsFile();
-                  setCalendarOpen(false);
-                }}
-                className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-card border border-primary/30 shadow-elegant hover:bg-primary/10 transition-all text-xs font-display font-medium text-foreground cursor-pointer active:scale-95"
-              >
-                <span className="w-2 h-2 rounded-full bg-primary shrink-0" />
-                <span className="whitespace-nowrap">Apple / Outlook</span>
-              </button>
-            </div>
-          )}
+          {calendarOpen && <div className="calendar-options">
+            <button type="button" onClick={() => { openGoogleCalendar(); setCalendarOpen(false); }}>Google Calendar</button>
+            <button type="button" onClick={() => { downloadIcsFile(); setCalendarOpen(false); }}>Apple / Outlook</button>
+          </div>}
         </div>
       </div>
     </section>

@@ -5808,3 +5808,81 @@ body { background: #f7eee6; color: #49323b; }
 .hero-scroll-hint { position: absolute; z-index: 20; bottom: 24px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 2px; color: rgba(255,255,255,.9); font: 500 10px/1.4 'Cinzel', serif; letter-spacing: .2em; text-transform: uppercase; text-shadow: 0 1px 8px rgba(0,0,0,.6); pointer-events: none; }
 .hero-scroll-chevron { font: 30px/1 'Cormorant Garamond', serif; }
 .luxe-footer { background: linear-gradient(180deg, #f8eee7, #f1e1dc); border-color: rgba(168, 92, 120, .2); }
+
+
+/* ===== Mokshita & Jatin refinement: accessible family slide ===== */
+.welcome-luxe-section.family-story-section {
+  min-height: 0;
+  display: block;
+  isolation: isolate;
+  background: radial-gradient(circle at 50% 0%, #fffaf4 0%, #f8e9e5 52%, #f1dedb 100%);
+  padding-top: 76px;
+  padding-bottom: 76px;
+}
+.family-story-section::before, .family-story-section::after { border-color: rgba(164,112,87,.25); border-radius: 28px; }
+.family-story-glow { position:absolute; width:230px; height:230px; border-radius:50%; background:radial-gradient(circle,rgba(187,124,143,.15),transparent 70%); pointer-events:none; }
+.family-story-glow-left { top:0; left:-110px; }
+.family-story-glow-right { bottom:0; right:-110px; }
+.family-story-card {
+  max-width: 590px;
+  padding: clamp(28px,6vw,48px) clamp(18px,5vw,42px);
+  border: 1px solid rgba(174,128,91,.72);
+  border-radius: 24px;
+  background: linear-gradient(145deg,rgba(255,255,252,.97),rgba(255,247,239,.96));
+  box-shadow: 0 18px 48px rgba(91,49,59,.12), inset 0 0 0 5px rgba(188,145,104,.09);
+  color: #55313f;
+}
+.family-story-kicker { color:#956478; font:600 10px 'Cinzel',serif; letter-spacing:.2em; text-transform:uppercase; line-height:1.7; }
+.family-story-flourish,.family-story-bottom { display:flex; align-items:center; justify-content:center; gap:13px; color:#b68a61; margin:18px 0; }
+.family-story-flourish span,.family-story-bottom span { width:58px; height:1px; background:linear-gradient(90deg,transparent,#b68a61); }
+.family-story-flourish span:last-child,.family-story-bottom span:last-child { transform:scaleX(-1); }
+.family-story-intro { color:#694656; font:italic 19px 'Cormorant Garamond',serif; }
+.family-story-couple { margin:18px 0 23px; display:flex; flex-direction:column; align-items:center; gap:0; }
+.family-story-couple h2 { margin:0; color:#793e59; font:400 clamp(45px,10vw,62px)/.98 'Great Vibes',cursive; text-shadow:none; }
+.family-story-couple > span { color:#b28a62; font:italic 19px 'Cormorant Garamond',serif; margin:5px 0; }
+.family-story-rule { display:flex; align-items:center; gap:12px; color:#a47b57; font:600 9px 'Cinzel',serif; letter-spacing:.22em; margin:22px 0 18px; }
+.family-story-rule::before,.family-story-rule::after { content:''; height:1px; flex:1; background:linear-gradient(90deg,transparent,#c8a77f); }
+.family-story-rule::after { transform:scaleX(-1); }
+.family-story-columns { display:grid; grid-template-columns:1fr 1px 1fr; gap:13px; align-items:center; }
+.family-story-side { padding:14px 5px; }
+.family-story-role { color:#a16c7e; font:600 10px 'Cinzel',serif; letter-spacing:.18em; text-transform:uppercase; margin-bottom:12px; }
+.family-story-parent { color:#513440; font:500 clamp(15px,3.7vw,18px)/1.65 'Cormorant Garamond',serif; }
+.family-story-divider { align-self:stretch; display:flex; align-items:center; justify-content:center; background:linear-gradient(180deg,transparent,#c9a77f,transparent); }
+.family-story-divider span { color:#b58a61; background:#fffaf4; padding:8px 0; font-size:12px; }
+.family-story-bottom { margin:17px 0 12px; }
+.family-story-bottom span { width:42px; }
+.family-story-closing { color:#755361; font:italic 16px/1.5 'Cormorant Garamond',serif; }
+@media(max-width:390px) { .family-story-columns { gap:6px; } .family-story-parent { font-size:14px; } }
+
+/* ===== Scratch card: closely follows the supplied mauve floral reference ===== */
+.scratch-reference-section { background:#f3ecdc !important; padding-top:70px; padding-bottom:62px; }
+.scratch-reference-wrap { width:100%; max-width:560px; }
+.scratch-card-stage {
+  width:100%; aspect-ratio:1.62 / 1; position:relative; overflow:hidden;
+  border-radius:19px; background:#fffaf1;
+  box-shadow:0 12px 28px rgba(91,55,60,.13);
+}
+.scratch-reveal-content {
+  position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:20px; color:#593342; background:radial-gradient(ellipse at center,#fffdf8 0%,#f7eee3 100%);
+}
+.scratch-reveal-kicker { font:600 11px 'Cinzel',serif; letter-spacing:.26em; color:#956879; }
+.scratch-reveal-date { margin-top:12px; color:#4e2c39; font:italic clamp(27px,6vw,39px) 'Cormorant Garamond',serif; line-height:1.1; }
+.scratch-reveal-day { margin-top:8px; color:#986d78; font:italic 17px 'Cormorant Garamond',serif; }
+.scratch-reveal-caption { margin-top:9px; color:#8b6b68; font:italic 14px 'Cormorant Garamond',serif; }
+.scratch-reference-canvas { position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; cursor:crosshair; }
+.scratch-calendar-actions { display:flex; flex-direction:column; align-items:center; margin-top:23px; }
+.save-date-button { display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:12px 23px; border:1px solid #b78b73; border-radius:999px; background:#a65e78; color:#fff9f3; box-shadow:0 8px 20px rgba(111,57,75,.18); font:600 11px 'Cinzel',serif; letter-spacing:.12em; text-transform:uppercase; }
+.calendar-options { display:flex; gap:9px; margin-top:12px; }
+.calendar-options button { padding:10px 13px; border:1px solid rgba(160,105,119,.35); border-radius:10px; background:#fffaf5; color:#6d4252; font:600 11px 'Lora',serif; }
+
+/* ===== Venue details: transcribed from the five supplied event JPGs ===== */
+.venue-rebuilt-list { display:grid; gap:14px; margin-top:27px; text-align:left; }
+.venue-rebuilt-card { position:relative; padding:20px 21px 19px 24px; border:1px solid rgba(176,133,100,.48); border-radius:18px; background:rgba(255,253,249,.88); box-shadow:0 9px 25px rgba(112,70,77,.07); }
+.venue-rebuilt-card::before { content:''; position:absolute; left:0; top:15px; bottom:15px; width:3px; border-radius:4px; background:linear-gradient(#d8b68b,#ad7185); }
+.venue-rebuilt-date { display:block; color:#9b765e; font:600 9px 'Cinzel',serif; letter-spacing:.15em; text-transform:uppercase; }
+.venue-rebuilt-event { display:block; color:#a56d81; font:italic 15px 'Cormorant Garamond',serif; margin:5px 0 3px; }
+.venue-rebuilt-card h3 { color:#63384a; font:600 20px 'Playfair Display',serif; }
+.venue-rebuilt-card p { color:#69535a; font:14px/1.5 'Lora',serif; margin-top:5px; }
+.venue-rebuilt-card a { display:inline-flex; align-items:center; gap:7px; margin-top:12px; color:#925a72; font:600 10px 'Cinzel',serif; letter-spacing:.08em; text-transform:uppercase; }
+.venue-coming-soon { display:inline-block; margin-top:11px; color:#9a795f; font:italic 14px 'Cormorant Garamond',serif; }

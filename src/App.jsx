@@ -6,6 +6,7 @@ import { WelcomeSection } from "./components/WelcomeSection";
 import { ScratchCardSection } from "./components/ScratchCardSection";
 import { CountdownSection } from "./components/CountdownSection";
 import { TimelineSection } from "./components/TimelineSection";
+import { VenueSection } from "./components/VenueSection";
 import { RSVPSection } from "./components/RSVPSection";
 import { FooterSection } from "./components/FooterSection";
 import { WEDDING_DATA } from "./constants/weddingData";
@@ -124,6 +125,9 @@ export default function App() {
 
         {/* 5. Celebrations & Program Timeline Section with Unbroken Connecting Line */}
         <TimelineSection />
+
+        {/* Venue details taken from the event artwork */}
+        <VenueSection />
 
         {/* RSVP contact section */}
         <RSVPSection />

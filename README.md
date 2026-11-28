@@ -22,8 +22,9 @@ Replace the following files in `public/assets` to update the invitation media wi
 
 Keep the filenames the same, or update the corresponding `events` entries in `src/constants/weddingData.js`. Event text is embedded in the supplied images, so the site does not add event captions or overlays.
 
-## Family and RSVP details
-Parent names are maintained in `src/constants/weddingData.js`. RSVP displays Yuvraj Chhabra without a phone number or WhatsApp action.
+## Family, venue and RSVP details
+The family slide displays Mokshita and Jatin without surnames, and lists the parents as Mr. Nishan Chhabra, Mrs. Reema Chhabra, Mr. Mahinder Kapoor and Mrs. Suman Kapoor.
+Venue details are transcribed from the event JPGs and maintained in `src/constants/weddingData.js`. The wedding venue is marked as to be announced. RSVP displays Yuvraj Chhabra without a phone number or WhatsApp action.
 
 ## Local development
 ```bash
