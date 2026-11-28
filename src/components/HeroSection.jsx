@@ -1,6 +1,6 @@
 import React, { useRef, useEffect } from "react";
 
-export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded }) {
+export function HeroSection({ isVideoPlaying, openingFinished, onStartPlayback, onOpeningEnded }) {
   const videoRef = useRef(null);
   const assetBase = import.meta.env.BASE_URL;
   const handleHeroClick = () => {
@@ -31,7 +31,7 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
           </div>
         </div>
       )}
-      {isVideoPlaying && (
+      {openingFinished && (
         <button type="button" onClick={(e) => e.stopPropagation()} className="hero-scroll-hint" aria-label="Scroll to invitation">
           <span>Scroll to explore</span><span className="hero-scroll-chevron">⌄</span>
         </button>

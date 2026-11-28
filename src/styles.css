@@ -5900,3 +5900,82 @@ body { background: #f7eee6; color: #49323b; }
 .venue-pearl-track:before { content:''; position:absolute; left:0; right:0; top:8px; height:1px; background:linear-gradient(90deg,transparent,#d7b68d,transparent); }
 .venue-pearl-track span { position:absolute; top:3px; left:0; width:11px; height:11px; border-radius:50%; background:radial-gradient(circle at 30% 25%,#fff,#f7dfe5 45%,#c58b9e 78%); box-shadow:0 0 10px rgba(217,164,181,.8); animation:pearl-drift 5s ease-in-out infinite alternate; }
 @keyframes pearl-drift { from { left:4px; } to { left:calc(100% - 15px); } }
+
+
+/* Refinement 3: polished date typography and scroll-led venue pearl */
+.scratch-reveal-date {
+  margin-top: 14px;
+  color: #4e2c39;
+  font: 500 clamp(27px, 6vw, 39px)/1.16 'Cormorant Garamond', serif;
+  font-style: normal;
+  letter-spacing: .01em;
+  text-transform: none;
+}
+.scratch-reveal-day {
+  margin-top: 7px;
+  color: #986d78;
+  font: 500 16px/1.2 'Cormorant Garamond', serif;
+  font-style: normal;
+  letter-spacing: .08em;
+  text-transform: none;
+}
+.scratch-reveal-caption { display:none; }
+.venue-journey.venue-rebuilt-list {
+  position:relative;
+  display:grid;
+  gap:15px;
+  margin:28px 0 0;
+  padding:0 0 0 25px;
+  text-align:left;
+}
+.venue-journey .venue-journey-track {
+  position:absolute;
+  left:7px;
+  top:8px;
+  bottom:8px;
+  width:2px;
+  border-radius:5px;
+  background:linear-gradient(180deg,rgba(197,139,158,.18),rgba(197,139,158,.75),rgba(197,139,158,.18));
+}
+.venue-journey .venue-journey-track span {
+  position:absolute;
+  left:50%;
+  top:var(--journey-progress,0%);
+  width:15px;
+  height:15px;
+  border-radius:50%;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(circle at 30% 25%,#fff 0%,#fff8f4 28%,#e8c6ce 62%,#b77b90 100%);
+  border:1px solid rgba(190,148,105,.72);
+  box-shadow:0 0 0 4px rgba(255,250,247,.78),0 0 16px rgba(183,123,144,.78);
+  transition:top .12s linear;
+}
+.venue-rebuilt-card { min-width:0; padding:17px 16px 16px 18px; }
+.venue-event-chips {
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:center;
+  justify-content:flex-start;
+  gap:clamp(3px,1.15vw,8px);
+  width:100%;
+  margin:0 0 10px;
+  white-space:nowrap;
+}
+.venue-event-chips span {
+  flex:0 1 auto;
+  min-width:0;
+  padding:5px clamp(5px,1.5vw,10px);
+  color:#80465d;
+  border:1px solid rgba(190,148,105,.38);
+  border-radius:999px;
+  background:rgba(255,255,255,.68);
+  font:600 clamp(8px,2.55vw,11px)/1.15 'Playfair Display',serif;
+  letter-spacing:0;
+  white-space:nowrap;
+}
+@media(max-width:360px) {
+  .venue-journey.venue-rebuilt-list { padding-left:22px; }
+  .venue-rebuilt-card { padding-left:13px; padding-right:10px; }
+  .venue-event-chips { gap:3px; }
+  .venue-event-chips span { padding-left:4px; padding-right:4px; font-size:8px; }
+}

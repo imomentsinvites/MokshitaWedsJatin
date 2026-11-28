@@ -64,12 +64,9 @@ export function ScratchCardSection() {
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillStyle = "rgba(255, 248, 245, .98)";
-    ctx.font = `italic ${Math.min(36, width * .075)}px 'Great Vibes', cursive`;
-    ctx.fillText("Scratch to reveal", width / 2, height * .44);
-    ctx.fillStyle = "rgba(255, 248, 245, .92)";
-    ctx.font = `500 ${Math.max(10, width * .027)}px 'Lora', serif`;
-    ctx.letterSpacing = "1.4px";
-    ctx.fillText("OUR BIG DAY & THE COUNTDOWN", width / 2, height * .62);
+    ctx.font = `italic ${Math.min(31, width * .052)}px 'Great Vibes', cursive`;
+    // One simple invitation prompt only; the countdown already has its own section.
+    ctx.fillText("Scratch to reveal my big day", width / 2, height * .52);
   }, [scratched]);
 
   const pointFrom = (event) => {

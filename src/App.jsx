@@ -71,6 +71,7 @@ export default function App() {
           playing={playingMusic}
           setPlaying={setPlayingMusic}
           isVideoPlaying={isVideoPlaying}
+          openingFinished={openingFinished}
           onStartPlayback={handleStartPlayback}
           className="mobile-sound-btn"
         />
@@ -97,6 +98,7 @@ export default function App() {
           playing={playingMusic}
           setPlaying={setPlayingMusic}
           isVideoPlaying={isVideoPlaying}
+          openingFinished={openingFinished}
           onStartPlayback={handleStartPlayback}
           className="desktop-sound-btn"
         />
@@ -110,6 +112,7 @@ export default function App() {
         {/* 1. Hero & Opening Video Screen */}
         <HeroSection
           isVideoPlaying={isVideoPlaying}
+          openingFinished={openingFinished}
           onStartPlayback={handleStartPlayback}
           onOpeningEnded={handleOpeningEnded}
         />
