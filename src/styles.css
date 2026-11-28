@@ -5886,3 +5886,17 @@ body { background: #f7eee6; color: #49323b; }
 .venue-rebuilt-card p { color:#69535a; font:14px/1.5 'Lora',serif; margin-top:5px; }
 .venue-rebuilt-card a { display:inline-flex; align-items:center; gap:7px; margin-top:12px; color:#925a72; font:600 10px 'Cinzel',serif; letter-spacing:.08em; text-transform:uppercase; }
 .venue-coming-soon { display:inline-block; margin-top:11px; color:#9a795f; font:italic 14px 'Cormorant Garamond',serif; }
+
+/* Formal invitation-style family page */
+.family-invitation-card { padding: clamp(26px, 5vw, 48px) clamp(18px, 5vw, 44px); }
+.invitation-parent-line { color:#754454; font-family:'Cormorant Garamond',serif; font-size:clamp(19px,2.8vw,25px); font-weight:600; line-height:1.35; }
+.invitation-copy { max-width:440px; margin:13px auto 14px; color:#705b60; font-family:'Cormorant Garamond',serif; font-size:clamp(17px,2.4vw,21px); line-height:1.5; }
+.invitation-name { margin:2px 0; color:#8c4d65; font-family:'Great Vibes','Italianno','Cormorant Garamond',cursive; font-size:clamp(48px,8vw,70px); font-weight:500; line-height:1.12; }
+.invitation-with,.invitation-son-of { color:#a77d65; font-family:'Cormorant Garamond',serif; font-size:19px; font-style:italic; margin:5px 0; }
+.invitation-closing { max-width:450px; margin:16px auto 0; color:#705b60; font-family:'Cormorant Garamond',serif; font-size:clamp(17px,2.4vw,21px); line-height:1.5; }
+.venue-event-chips { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:0 auto 12px; }
+.venue-event-chips span { border:1px solid rgba(190,148,105,.45); border-radius:999px; padding:6px 12px; color:#80465d; background:rgba(255,255,255,.62); font:600 11px 'Playfair Display',serif; letter-spacing:.04em; }
+.venue-pearl-track { height:18px; max-width:220px; margin:0 auto 10px; position:relative; }
+.venue-pearl-track:before { content:''; position:absolute; left:0; right:0; top:8px; height:1px; background:linear-gradient(90deg,transparent,#d7b68d,transparent); }
+.venue-pearl-track span { position:absolute; top:3px; left:0; width:11px; height:11px; border-radius:50%; background:radial-gradient(circle at 30% 25%,#fff,#f7dfe5 45%,#c58b9e 78%); box-shadow:0 0 10px rgba(217,164,181,.8); animation:pearl-drift 5s ease-in-out infinite alternate; }
+@keyframes pearl-drift { from { left:4px; } to { left:calc(100% - 15px); } }

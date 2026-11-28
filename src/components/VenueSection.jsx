@@ -10,11 +10,13 @@ export function VenueSection() {
         <p className="event-eyebrow">Where the celebrations unfold</p>
         <h2 className="font-calligraphy text-4xl md:text-5xl text-primary mb-2">The Venues</h2>
         <OrnateDivider />
+        <div className="venue-pearl-track" aria-hidden="true"><span /></div>
         <div className="venue-rebuilt-list">
           {WEDDING_DATA.venues.map((venue) => (
-            <article className="venue-rebuilt-card" key={venue.event}>
-              <span className="venue-rebuilt-date">{venue.date}</span>
-              <span className="venue-rebuilt-event">{venue.event}</span>
+            <article className="venue-rebuilt-card" key={venue.id}>
+              <div className="venue-event-chips">
+                {venue.events.map((event) => <span key={event}>{event}</span>)}
+              </div>
               <h3>{venue.name}</h3>
               <p>{venue.address}</p>
               {venue.maps && <a href={venue.maps} target="_blank" rel="noreferrer"><NavigationIcon className="w-4 h-4" /> View on map <ExternalLinkIcon className="w-3.5 h-3.5" /></a>}

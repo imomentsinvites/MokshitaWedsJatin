@@ -38,3 +38,6 @@ npm run build
 ```
 
 GitHub Pages deployment is configured in `.github/workflows/deploy.yml`.
+
+
+Recent refinements: family section uses the formal invitation wording supplied for Mokshita and Jatin; venue details are grouped by location to avoid repeating the Chhabra Residence address. Events listed at the residence: Mata Ki Chowki, Mehendi, Sangeet and Haldi. Engagement is at S.Courtyard. The wedding venue is to be announced. The venue section includes the animated pearl detail from the original stylesheet.
